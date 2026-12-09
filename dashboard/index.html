@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>TOKEN RADAR</h1>
+    <p class="sub">Every protocol DefiLlama tracks that records no token — ranked by what its launch would be worth, with the steps to farm each one.</p>
+  </div>
+  <div class="meta" id="meta">Snapshot: loading…</div>
+</header>
+
+<main id="app">
+  <section class="kpis" id="kpis" aria-label="Headline figures"></section>
+
+  <section class="panel" id="board-panel">
+    <div class="panel-head">
+      <h2>The board</h2>
+      <p class="hint">Click a row for the detail view. Implied value is the radar's own estimate, never a promise that a token will launch.</p>
+    </div>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search protocol…" aria-label="Search protocol">
+      <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+      <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+      <label class="chk"><input id="wl" type="checkbox"> Watchlist only</label>
+      <select id="sort" aria-label="Sort by">
+        <option value="rank">Sort: rank</option>
+        <option value="implied">Sort: implied value</option>
+        <option value="tvl">Sort: TVL</option>
+        <option value="growth">Sort: 7-day growth</option>
+        <option value="readiness">Sort: readiness</option>
+        <option value="age">Sort: age</option>
+      </select>
+      <button id="top10" type="button">Top 10</button>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="table-wrap">
+      <table id="board">
+        <thead><tr><th>#</th><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>7d</th><th>Age</th><th>Implied value</th><th>Readiness</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="note" id="board-note"></p>
+  </section>
+
+  <section class="panel" id="detail-panel" hidden>
+    <a class="back" href="#/">← Back to the board</a>
+    <div id="detail"></div>
+  </section>
+
+  <section class="panel" id="planner-panel">
+    <h2>Farm portfolio planner</h2>
+    <p class="hint">Pick a budget and the planner splits it across the top of the board by each protocol's farm capital tier, so one wallet can cover the best rows first.</p>
+    <div class="controls">
+      <label>Budget $ <input id="budget" type="number" min="50" step="50" value="1000"></label>
+      <label>Protocols <input id="pcount" type="number" min="1" max="20" step="1" value="5"></label>
+      <button id="plan" type="button">Plan it</button>
+    </div>
+    <div id="plan-out"></div>
+  </section>
+
+  <section class="panel" id="validation-panel">
+    <h2>How the value is fitted — and how wrong it can be</h2>
+    <div id="validation"></div>
+  </section>
+
+  <section class="panel" id="cats-panel">
+    <h2>Where the value sits</h2>
+    <p class="hint">Combined implied value by category, across the whole board.</p>
+    <div id="cats"></div>
+  </section>
+
+  <section class="panel" id="live-panel">
+    <h2>Already trading — the comps</h2>
+    <p class="hint">Live-token protocols are never ranked on the board. They are the market the multiples are fitted from: each row shows the market's own value, not a model's.</p>
+    <div class="table-wrap">
+      <table id="live">
+        <thead><tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Market cap</th><th>FDV / TVL</th></tr></thead>
+        <tbody id="live-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="audit-panel">
+    <h2>Audit: every protocol accounted for</h2>
+    <div id="audit"></div>
+  </section>
+
+  <footer class="panel">
+    <h2>Method — radar-7</h2>
+    <p>Implied value = TVL × category multiple × growth × maturity × breadth. The category multiple is the shrunk log-median FDV/TVL of live-token protocols in this same snapshot, per category — fitted, never picked. Growth clamps the 7-day TVL change to −60…+120% at half weight; maturity rises from 0.6 to 1.0 over three years tracked with no token; breadth rewards multi-chain reach up to 1.18×. Readiness (0–100) blends maturity, growth, scale and breadth and is shown beside the value, never used to rank.</p>
+    <p>A protocol "records no token" when the snapshot carries no market cap, CoinGecko id or symbol for it — the record is not proof it has none. Wrapped, staked and bridged products of tokens that already trade are never ranked: the board applies the watchlist's own exclusion rule to every row, and the audit above names what was left out and why.</p>
+    <p class="fine">Data: the sealed DefiLlama snapshot in the bounty kit (758 protocols at or above $5M TVL). Static page, no network, no tracking. Model version radar-7.</p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
